@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المستشفى الرقمي</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">المستشفى الرقمي <span class="badge">E-Hospital</span></h1>
+            <p class="subtitle">رعايتك الصحية بين يديك، احجز موعدك الآن بكل سهولة</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section class="doctors-section">
+            <h2 class="section-title">نخبة من أطبائنا</h2>
+            <div class="grid" id="doctors-grid">
+                <!-- Doctor cards will be injected here via JavaScript -->
+                <div class="loader">جاري تحميل الأطباء...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <h3 class="modal-title">احجز موعدك</h3>
+            <p class="modal-subtitle" id="selected-doctor-info">سيتم الحجز عند: <span id="doc-name"></span></p>
+            
+            <form id="booking-form">
+                <input type="hidden" id="selected-doctor-price">
+
+                <!-- Patient Details -->
+                <div class="form-group">
+                    <label for="patient-name">اسم المريض</label>
+                    <input type="text" id="patient-name" placeholder="أدخل اسمك الكامل" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="phone">رقم الجوال</label>
+                        <input type="tel" id="phone" placeholder="مثال: 777123456" required>
+                    </div>
+                    <div class="form-group flex-1">
+                        <label for="age">العمر</label>
+                        <input type="number" id="age" placeholder="العمر" min="1" max="120" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctor-select">الطبيب المختار (محدد مسبقاً)</label>
+                    <select id="doctor-select" required readonly style="pointer-events: none; background: #f4f6f8;">
+                        <!-- Options injected via JS -->
+                    </select>
+                </div>
+
+                <!-- Payment Details -->
+                <h4 class="payment-title">تفاصيل الدفع</h4>
+                
+                <div class="form-group">
+                    <label for="wallet-type">طريقة الدفع</label>
+                    <select id="wallet-type" required>
+                        <option value="" disabled selected>اختر المحفظة الإلكترونية</option>
+                        <option value="floosak">محفظة فلوسك</option>
+                        <option value="jaib">محفظة جيب</option>
+                    </select>
+                </div>
+
+                <!-- Required for Jaib -->
+                <div class="form-group hidden" id="wallet-code-group">
+                    <label for="wallet-code">رمز التحقق (خاص بمحفظة جيب)</label>
+                    <input type="number" id="wallet-code" placeholder="أدخل رمز جيب (مثال: 1112)">
+                </div>
+
+                <!-- Submission Status -->
+                <div id="submission-status" class="status-message hidden"></div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    تأكيد الحجز والدفع
+                    <span id="btn-price-display"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- OTP Modal -->
+    <div id="otp-modal" class="modal-overlay hidden" style="z-index: 1000;">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <span class="close-btn" id="close-otp-modal">&times;</span>
+            <h3 class="modal-title">تأكيد الدفع (فلوسك)</h3>
+            <p class="modal-subtitle">يرجى إدخال رمز التحقق (OTP) المرسل إلى جوالك</p>
+            <form id="otp-form">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <input type="text" id="otp-input" placeholder="أدخل رمز التحقق (OTP)" required style="text-align: center; font-size: 1.2rem; padding: 10px;">
+                </div>
+                <!-- Submission Status -->
+                <div id="otp-status" class="status-message hidden"></div>
+                <button type="submit" class="submit-btn" id="otp-submit-btn">تأكيد الرمز</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="doctors.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+{
+    "info": {
+        "_postman_id": "06526eb0-e31e-4258-a400-f949021e1dd7",
+        "name": "E-Payment Workshop",
+        "description": "Collection containing all required endpoints to test the E-Payment integration for both E-Commerce and Digital Hospital applications.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "E-Commerce",
+            "item": [
+                {
+                    "name": "1. Checkout (Floosak)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\r\n  \"wallet\": \"floosak\",\r\n  \"amount\": 3000,\r\n  \"items\": [\r\n    {\r\n      \"id\": 1,\r\n      \"name\": \"Test Item\",\r\n      \"price\": 3000,\r\n      \"quantity\": 1\r\n    }\r\n  ]\r\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/ecommerce/checkout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "ecommerce",
+                                "checkout"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "2. Checkout (Jaib)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\r\n  \"wallet\": \"jaib\",\r\n  \"amount\": 5000,\r\n  \"code\": \"1112\",\r\n  \"items\": [\r\n    {\r\n      \"id\": 2,\r\n      \"name\": \"Test Item 2\",\r\n      \"price\": 5000,\r\n      \"quantity\": 1\r\n    }\r\n  ]\r\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/ecommerce/checkout",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "ecommerce",
+                                "checkout"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Digital Hospital",
+            "item": [
+                {
+                    "name": "1. Booking (Floosak)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\r\n  \"wallet\": \"floosak\",\r\n  \"patient_name\": \"محمد سالم\",\r\n  \"phone\": \"777123456\",\r\n  \"age\": 35,\r\n  \"doctor_name\": \"د. أحمد عبدالله\",\r\n  \"booking_price\": 5000\r\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/hospital/booking",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "hospital",
+                                "booking"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "2. Booking (Jaib)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\r\n  \"wallet\": \"jaib\",\r\n  \"code\": \"1114\",\r\n  \"patient_name\": \"سارة علي\",\r\n  \"phone\": \"733987654\",\r\n  \"age\": 25,\r\n  \"doctor_name\": \"د. خالد حسن\",\r\n  \"booking_price\": 6000\r\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/hospital/booking",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "hospital",
+                                "booking"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000",
+            "type": "string"
+        }
+    ]
+}
